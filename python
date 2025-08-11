@@ -1,0 +1,16 @@
+import cv2
+import numpy as np
+def sketch(image):
+    imag_gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    imag_gray_blur = cv2.GaussianBlur(imag_gray, (5, 5), 10)
+    imag_edge = cv2.Canny(imag_gray_blur, 20, 70)
+    ret,mask = cv2.threshold(imag_edge, 70, 255, cv2.THRESH_BINARY_INV)
+    return mask
+cap = cv2.VideoCapture(0)
+while True:
+    ret, frame = cap.read()
+    cv2.imshow("Original", sketch(frame))
+    if cv2.waitKey(1) == 13:
+        break
+cap.release()
+cv2.destroyAllWindows()
